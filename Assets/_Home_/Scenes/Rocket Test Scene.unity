@@ -223,7 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2199416ea42b5c748a90aca678a3a98c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RunController
-  currentLevel: {fileID: 0}
+  currentLevel: {fileID: 1939031514}
 --- !u!4 &109797258
 Transform:
   m_ObjectHideFlags: 0
@@ -1256,6 +1256,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691921667}
   m_CullTransparentMesh: 1
+--- !u!1 &789963142
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 789963143}
+  m_Layer: 0
+  m_Name: Rocket Initial Position
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &789963143
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789963142}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &836717082
 GameObject:
   m_ObjectHideFlags: 0
@@ -3053,6 +3084,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1939031515}
+  - {fileID: 789963143}
   - {fileID: 1718401752}
   - {fileID: 1947553548}
   - {fileID: 168220992}

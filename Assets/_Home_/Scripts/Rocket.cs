@@ -1,6 +1,7 @@
 using UnityEngine;
 using EventfulData;
 using UnityEngine.InputSystem;
+using UnityEngine.Assertions;
 
 [RequireComponent(typeof(Collider2D))]
 [RequireComponent(typeof(Rigidbody2D))]
@@ -16,8 +17,9 @@ public class Rocket : MonoBehaviour
         get => _currentLife;
         set
         {
-            _currentLife = value;
-            currentLifePercentage.value = _currentLife / Mathf.Max(maxLife, 0.0001f);
+            _currentLife = Mathf.Max(0f, value);
+            Assert.IsTrue(maxLife > 0f);
+            currentLifePercentage.value = _currentLife / maxLife;
         }
     }
     public EventfulData<float> currentLifePercentage = new();
@@ -67,5 +69,10 @@ public class Rocket : MonoBehaviour
     {
         if (ctx.performed || ctx.started) rightThruster?.TryToStartThrusting();
         else if (ctx.canceled) rightThruster?.TryToStopThrusting();
+    }
+
+    public void ResetLife()
+    {
+        currentLife = maxLife;
     }
 }

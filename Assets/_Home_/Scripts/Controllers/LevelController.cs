@@ -5,9 +5,16 @@ public class LevelController : MonoBehaviour
 {
     public CompletionController completionController;
     public Rocket rocket;
+    public Transform initialRocketPosition;
     private bool _levelBegan = false;
 
     System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
+
+    public void PrepareLevel()
+    {
+        if (rocket == null) return;
+        rocket.ResetLife();
+    }
 
     private void Awake()
     {
