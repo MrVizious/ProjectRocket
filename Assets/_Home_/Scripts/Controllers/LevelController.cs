@@ -1,24 +1,32 @@
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Assertions;
 
 public class LevelController : MonoBehaviour
 {
     public CompletionController completionController;
+    public TargetProvider targetProvider;
     public Rocket rocket;
-    public Transform initialRocketPosition;
+    public Transform? initialRocketPosition;
     private bool _levelBegan = false;
 
     System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
 
-    public void PrepareLevel()
+    public void Prepare(Rocket rocket, ScreenArrow screenArrow)
     {
-        if (rocket == null) return;
+        Assert.IsNotNull(rocket);
+        Assert.IsNotNull(screenArrow);
+        this.rocket = rocket;
+        screenArrow.targetProvider = targetProvider;
         rocket.ResetLife();
+        rocket.transform.SetPositionAndRotation(initialRocketPosition.position, initialRocketPosition.rotation);
+        rocket.acceptsInputs = false;
     }
 
     private void Awake()
     {
-        rocket.acceptsInputs = false;
+        Assert.IsNotNull(targetProvider);
+        Assert.IsNotNull(initialRocketPosition);
         completionController.completed += OnLevelCompleted;
     }
 

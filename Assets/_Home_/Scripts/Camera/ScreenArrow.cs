@@ -18,6 +18,7 @@ public class ScreenArrow : MonoBehaviour
 
     private void Update()
     {
+        if (!targetProvider) return;
         target = targetProvider.GetTarget(player);
         PlaceArrow();
     }
