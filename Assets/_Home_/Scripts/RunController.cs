@@ -4,6 +4,7 @@ using Sirenix.OdinInspector;
 using Sirenix.OdinInspector.Editor.Validation;
 using Unity.Loading;
 using UnityEngine;
+using UnityEngine.Assertions;
 
 public class RunController : MonoBehaviour
 {
@@ -12,10 +13,20 @@ public class RunController : MonoBehaviour
 
     [SerializeField]
     private LevelController currentLevel;
-    public LevelController levelToLoad;
 
+    private void Awake()
+    {
+        Assert.IsNotNull(rocket);
+        rocket.acceptsInputs = false;
+    }
     [Button]
-    public void LoadLevel()
+    public void BeginCurrentLevel()
+    {
+        if (!currentLevel) return;
+        currentLevel.Begin();
+    }
+    [Button]
+    public void LoadLevel(LevelController levelToLoad)
     {
         UnloadCurrentLevel();
         currentLevel = Instantiate(levelToLoad, transform);

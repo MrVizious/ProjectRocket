@@ -226,7 +226,6 @@ MonoBehaviour:
   rocket: {fileID: 1718401755}
   screenArrow: {fileID: 1749105232}
   currentLevel: {fileID: 0}
-  levelToLoad: {fileID: 0}
 --- !u!4 &109797258
 Transform:
   m_ObjectHideFlags: 0
@@ -2087,9 +2086,9 @@ MonoBehaviour:
     m_ActionName: 'Rocket/Both Thrusters[/Keyboard/w]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: LevelController, Assembly-CSharp
-        m_MethodName: Begin
+      - m_Target: {fileID: 109797257}
+        m_TargetAssemblyTypeName: RunController, Assembly-CSharp
+        m_MethodName: BeginCurrentLevel
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
