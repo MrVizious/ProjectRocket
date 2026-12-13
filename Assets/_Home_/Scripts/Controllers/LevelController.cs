@@ -1,4 +1,5 @@
 using Sirenix.OdinInspector;
+using UltEvents;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -8,7 +9,11 @@ public class LevelController : MonoBehaviour
     public TargetProvider targetProvider;
     public Rocket rocket;
     public Transform? initialRocketPosition;
+
+    public UltEvent<LevelController> levelCompleted = new();
+
     private bool _levelBegan = false;
+
 
     System.Diagnostics.Stopwatch stopwatch = new System.Diagnostics.Stopwatch();
 
@@ -45,5 +50,6 @@ public class LevelController : MonoBehaviour
         stopwatch.Stop();
         Debug.Log($"Level completed! Time to complete: {stopwatch.Elapsed}", this);
         completionController.completed -= OnLevelCompleted;
+        levelCompleted.Invoke(this);
     }
 }
