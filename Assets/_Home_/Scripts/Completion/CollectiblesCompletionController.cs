@@ -23,7 +23,6 @@ public class CollectiblesCompletionController : CompletionController
 
     private void OnCollectibleCollected(Collectible collectedCollectible)
     {
-        Debug.Log($"Collected collectible: {collectedCollectible}", this);
         collectedCollectible.collected -= OnCollectibleCollected;
         _collectiblesToGet.Remove(collectedCollectible);
         if (_collectiblesToGet.Count <= 0) Complete();
