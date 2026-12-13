@@ -24,6 +24,7 @@ public class LevelController : MonoBehaviour
         this.rocket = rocket;
         screenArrow.targetProvider = targetProvider;
         rocket.ResetLife();
+        rocket.ResetPhysics();
         rocket.transform.SetPositionAndRotation(initialRocketPosition.position, initialRocketPosition.rotation);
         rocket.acceptsInputs = false;
     }

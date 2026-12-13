@@ -22,6 +22,16 @@ public class Rocket : MonoBehaviour
             currentLifePercentage.value = _currentLife / maxLife;
         }
     }
+    private Rigidbody2D _rb;
+    private Rigidbody2D rb
+    {
+        get
+        {
+            if (_rb == null) TryGetComponent<Rigidbody2D>(out _rb);
+            return _rb;
+        }
+    }
+
     public EventfulData<float> currentLifePercentage = new();
     [SerializeField]
     private bool _acceptsInputs = true;
@@ -74,5 +84,13 @@ public class Rocket : MonoBehaviour
     public void ResetLife()
     {
         currentLife = maxLife;
+    }
+
+    public void ResetPhysics()
+    {
+        leftThruster?.TryToStopThrusting();
+        rightThruster?.TryToStopThrusting();
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
     }
 }
